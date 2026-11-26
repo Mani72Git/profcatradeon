@@ -1,6 +1,7 @@
 
 # Konkrete Aufgaben
 
+
 Im Folgenden sind konkreten Feature der angestrebten Webseite für die Datenaufbereitung beschrieben.
 
 *Die Liste ist nicht abschließend und kann im Verlauf der Umsetzung erweitert werden.*
