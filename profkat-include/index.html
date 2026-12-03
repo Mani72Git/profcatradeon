@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Datenschutz: keine externen Ressourcen; die Beispieldatei wird von derselben Website geladen. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'none'">
+  <title>ProfKat Datenaufarbeitung</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>ProfKat Datenaufarbeitung</h1>
+    <p class="privacy">Ausgewählte Datensätze werden ausschließlich lokal im Browser verarbeitet. Sie werden nicht hochgeladen oder dauerhaft gespeichert.</p>
+  </header>
+
+  <section id="import" class="panel">
+    <h2>1 · Import</h2>
+    <div id="dropzone">
+      <button id="browseFiles" type="button" class="primary">Datensatz einlesen</button>
+      <input id="fileInput" type="file" multiple accept=".txt,.dat,text/plain" hidden>
+      <button id="loadExample" type="button">Beispiel laden</button>
+      <span>oder kompatible Dateien hierher ziehen · ProfKat-Rohformat: .txt/.dat, Datensätze mit ## getrennt</span>
+    </div>
+    <div class="row">
+      <label>Zeichenkodierung
+        <select id="encoding">
+          <option value="utf-8">UTF-8</option>
+          <option value="windows-1252">Windows-1252</option>
+          <option value="iso-8859-1">ISO-8859-1</option>
+        </select>
+      </label>
+      <button id="clearAll" type="button">Alles verwerfen</button>
+      <span id="fileInfo" class="muted"></span>
+    </div>
+    <p id="importMessage" class="import-message" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="overview" class="panel" hidden>
+    <h2>2 · Auswertung und Überprüfung</h2>
+    <div id="stats" class="stats"></div>
+    <div class="row">
+      <button id="listByFaculty" type="button" aria-expanded="false">Personen auflisten nach Fakultätszugehörigkeit in Tübingen</button>
+      <button id="showErrors" type="button" aria-expanded="false">Fehler im Datensatz</button>
+    </div>
+    <section id="facultyReport" class="faculty-report" hidden aria-live="polite">
+      <h3>Personen nach Fakultätszugehörigkeit</h3>
+      <div id="facultyGroups"></div>
+    </section>
+    <section id="errorReport" class="error-report" hidden>
+      <h3>Fehlerbericht und mögliche Auswertungsprobleme</h3>
+      <div id="reportStats" class="report-stats"></div>
+      <ul id="reportList" class="report-list"></ul>
+    </section>
+    <div class="row">
+      <input id="search" type="search" placeholder="Suche (Name, PK, Datei)…">
+      <label><input id="onlyWarn" type="checkbox"> nur mit Hinweisen</label>
+      <label>Status
+        <select id="statusFilter">
+          <option value="">alle</option>
+          <option value="offen">offen</option>
+          <option value="geprüft">geprüft</option>
+          <option value="ausgeschlossen">ausgeschlossen</option>
+        </select>
+      </label>
+    </div>
+    <div class="tablewrap">
+      <table id="table">
+        <thead><tr><th>#</th><th>Datei</th><th>Name</th><th>Lebensjahre</th><th>Fehler</th><th>Warnungen</th><th>Status</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="detail" class="panel" hidden>
+    <h2>3 · Bereinigung <span id="detailTitle" class="muted"></span></h2>
+    <div class="person-card">
+      <div id="portrait" class="portrait" role="img" aria-label="Dummyfoto">
+        <span class="portrait-head"></span><span class="portrait-body"></span>
+      </div>
+      <div>
+        <h3 id="personName">Eintrag</h3>
+        <p id="personMeta" class="muted"></p>
+      </div>
+    </div>
+    <div id="recordForm" class="record-form" aria-label="Strukturierte Eintragsübersicht"></div>
+    <div class="row">
+      <button id="prev" type="button">← Zurück</button>
+      <button id="next" type="button">Weiter →</button>
+      <button id="markOk" type="button">Als geprüft markieren</button>
+      <button id="markExclude" type="button">Ausschließen</button>
+      <button id="markOpen" type="button">Status zurücksetzen</button>
+      <button id="resetRaw" type="button">Rohtext zurücksetzen</button>
+      <button id="toggleJson" type="button" aria-expanded="false">JSON anzeigen</button>
+    </div>
+    <ul id="warnings" class="warnings"></ul>
+    <div id="detailColumns" class="cols json-hidden">
+      <div><h3>Rohdaten (editierbar)</h3><textarea id="raw" spellcheck="false"></textarea></div>
+      <div id="jsonColumn" hidden><h3>JSON-Vorschau</h3><pre id="json"></pre></div>
+    </div>
+  </section>
+
+  <section id="export" class="panel" hidden>
+    <h2>4 · Export</h2>
+    <div class="row">
+      <label>Umfang
+        <select id="exportScope">
+          <option value="notExcluded">alle außer ausgeschlossene</option>
+          <option value="checked">nur geprüfte</option>
+          <option value="all">alle</option>
+        </select>
+      </label>
+      <label>Format
+        <select id="exportFormat">
+          <option value="json">JSON (ein Array)</option>
+          <option value="jsonl">JSON Lines (ein Datensatz pro Zeile)</option>
+        </select>
+      </label>
+      <button id="doExport" type="button" class="primary">Exportieren</button>
+      <span id="exportInfo" class="muted"></span>
+    </div>
+  </section>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

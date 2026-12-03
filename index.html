@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Datenschutz: keine externen Ressourcen, keine Netzwerkverbindungen (connect-src 'none') -->
+  <!-- Datenschutz: keine externen Ressourcen; die Beispieldatei wird von derselben Website geladen. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'none'">
   <title>ProfKat Datenaufarbeitung</title>
   <link rel="stylesheet" href="css/style.css">
@@ -11,15 +11,16 @@
 <body>
   <header>
     <h1>ProfKat Datenaufarbeitung</h1>
-    <p class="privacy">Alle Daten werden ausschließlich lokal im Browser verarbeitet. Es werden keine Daten gespeichert oder übertragen.</p>
+    <p class="privacy">Ausgewählte Datensätze werden ausschließlich lokal im Browser verarbeitet. Sie werden nicht hochgeladen oder dauerhaft gespeichert.</p>
   </header>
 
   <section id="import" class="panel">
     <h2>1 · Import</h2>
-    <div id="dropzone" tabindex="0">
-      Dateien (<code>.txt</code>) hierher ziehen oder
-      <label class="btn">auswählen<input id="fileInput" type="file" multiple accept=".txt,.dat,text/plain" hidden></label>
+    <div id="dropzone">
+      <button id="browseFiles" type="button" class="primary">Datensatz einlesen</button>
+      <input id="fileInput" type="file" multiple accept=".txt,.dat,text/plain" hidden>
       <button id="loadExample" type="button">Beispiel laden</button>
+      <span>oder kompatible Dateien hierher ziehen · ProfKat-Rohformat: .txt/.dat, Datensätze mit ## getrennt</span>
     </div>
     <div class="row">
       <label>Zeichenkodierung
@@ -32,16 +33,25 @@
       <button id="clearAll" type="button">Alles verwerfen</button>
       <span id="fileInfo" class="muted"></span>
     </div>
+    <p id="importMessage" class="import-message" role="status" aria-live="polite"></p>
   </section>
 
   <section id="overview" class="panel" hidden>
-    <h2>2 · Überprüfung</h2>
+    <h2>2 · Auswertung und Überprüfung</h2>
     <div id="stats" class="stats"></div>
-    <details id="errorReport" class="error-report">
-      <summary>Fehlerbericht für alle eingelesenen Datensätze</summary>
+    <div class="row">
+      <button id="listByFaculty" type="button" aria-expanded="false">Personen auflisten nach Fakultätszugehörigkeit in Tübingen</button>
+      <button id="showErrors" type="button" aria-expanded="false">Fehler im Datensatz</button>
+    </div>
+    <section id="facultyReport" class="faculty-report" hidden aria-live="polite">
+      <h3>Personen nach Fakultätszugehörigkeit</h3>
+      <div id="facultyGroups"></div>
+    </section>
+    <section id="errorReport" class="error-report" hidden>
+      <h3>Fehlerbericht und mögliche Auswertungsprobleme</h3>
       <div id="reportStats" class="report-stats"></div>
       <ul id="reportList" class="report-list"></ul>
-    </details>
+    </section>
     <div class="row">
       <input id="search" type="search" placeholder="Suche (Name, PK, Datei)…">
       <label><input id="onlyWarn" type="checkbox"> nur mit Hinweisen</label>

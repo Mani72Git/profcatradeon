@@ -1,0 +1,27 @@
+##
+#0 REK641 PK1 UAT55/131 jk2001+ JH19 LK19+ UAT51- OEW . #011 männlich  #012 UNIANG: Student #012 UNIANG: Lehrkörper (o. Prof)
+#1 PIT 5 % Abel, Friedrich (1751-1829)
+#1* PIT 5 % Abel, Jakob Friedrich (1751-1829)
+#1a {Bio5} Ev. Theologe, Prof. an der Philosophischen Fakultät.
+#1b {Bio5} 1768 imm., Bacc. art., 1770 Mag. art., 1770-1772 stud. theol.
+#1c {BIB+} {Bio5} 1790 o. Prof. für Logik und Metaphysik, Beredsamkeit und Dichtkunst, 1798-1811 o. Prof. für Prakt. Philosophie und Dichtkunst, 1801/02 und 1808/09 Rektor der Universität. 1811 Prälat und Generalsuperintendent ((oÖhringen)) und Leiter des Seminars ((oSchöntal)). 1823 Generalsuperintendent ((oUrach)) und ((oReutlingen)).
+#2 1790-1811
+#3 (Alte) Philosophische Fakultät 1477-1969
+#4 Logik und Metaphysik; Beredsamkeit und Dichtkunst; Praktische Philosophie
+#5
+#6 9.5.1751 ((oVaihingen/Enz))
+#7 7.7.1829 ((oSchorndorf))
+#8 Konradin Ludwig Abel, Oberamtmann
+#9 Eva Regine Bojons
+#10 a) 1786 Luise Wilhelmine Rosine, Tochter des Christian Gottlieb Schmid, Stadtschreiber ((oSchorndorf)); b) 1810 Friederike Beate, Tochter des Karl Heinrich Rieger, Stiftsprediger und Konsistorialrat ((oStuttgart)), Witwe des Gotthilf Köstlin, Diakon ((oEsslingen))
+#11 Schule ((oVaihingen)), 1764-1768 Klosterschulen ((oDenkendorf)) und ((oMaulbronn)); 1768 Imm. ((oTübingen)) M̑UT 36715%), Bacc. art.; 1770 Mag. art.; 1770-1772 Studium der Theol.
+#12 1772-1790 Prof. für Philos. an der Hohen Karlsschule ((oStuttgart)); 1790 o. Prof. für Logik und Metaphysik, zugleich auch der Beredsamkeit und Dichtkunst ((oTübingen)); 1798 o. Prof. für Prakt. Philos. und Dichtkunst; 1811 Prälat und Generalsuperintendent ((oÖhringen)) und Leiter des Seminars ((oSchöntal)); 1823 Generalsuperintendent ((oUrach)) und ((oReutlingen))
+#13 1786-1790 Prorektor an der Hohen Karlsschule ((oStuttgart)); 1796/97, 1801/02 und 1808/09 Rektor der Universität ((oTübingen)); 1792-1802 Rektor der Burse; 1798-1811 Pädagogarch der Lat. Schulen ob der Steig; 1819 Mitglied der Kammer der Abgeordneten.
+#14 1812 Zivilverdienstorden.
+#17c *ao UAT 44/106 (1798). *nz UAT 51/1a (1808/09-1811). *nz UAT 55 bzw. UAT 131 (1812). *nz UAT 44/117,1 (1791-1796). *nz UAT 44/117,2 (1796-1802). *nz UAT 44/117,3 (1802-1806). *nz UAT 44/117,4 (1806-1808). *nz UAT 44/117,5 (1808-1810). *nz UAT 44/117,6 (1810-1811).
+#17d *ao UBT Programmata.
+#18 *ao Seck, S. 297. *nz NDB 1 (1953) S. 11. *nz Zeller, Bernhard: Jacob Friedrich Abel 1751-1829, in: Heimatbuch für Schorndorf und Umgebung 1964, S. 87-99. *nz Faber 25/369. *nz Tübinger Blätter 38 (1951), S. 38ff.
+#19 *ao Zeller, aaO. *nz LB Stuttgart.
+#21 An
+#23 BIB+
+##

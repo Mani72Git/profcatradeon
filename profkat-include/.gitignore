@@ -1,0 +1,4 @@
+# Datensätze gehören nicht ins Repository
+*.txt
+!import-data-example.txt
+data/

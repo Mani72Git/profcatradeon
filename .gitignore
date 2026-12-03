@@ -1,0 +1,6 @@
+# Datensätze gehören nicht ins Repository
+*.txt
+!import-data-example.txt
+data/
+ProfKat-Aufbereitung-2026-12-02.json
+profkat-export-2026-12-02.json

@@ -1,10 +1,10 @@
 
 # ProfKat Datenaufarbeitung
 
-Um den ProKat Datensatz für die weitere Analyse vorzubereiten, wird in diesem Repository eine grafische Benutzeroberfläche bereitgestellt. 
+Um den ProKat Datensatz für die weitere Analyse vorzubereiten, wird in diesem Repository eine grafische Benutzeroberfläche bereitgestellt.
 Diese dienen der Überprüfung, Bereinigung, und Transformation der Daten und zu ihrem Export im anvisierten Datenformat.
 
-Da es sich bei diesem Datensatz um einen **personenbezogenen** Datensatz handelt, ist es wichtig, dass alle Datenverarbeitungsschritte lokal durchgeführt werden und keine sensiblen Informationen an externe Dienste weitergegeben werden. 
+Da es sich bei diesem Datensatz um einen personenbezogenen Datensatz handelt, ist es wichtig, dass alle Datenverarbeitungsschritte lokal durchgeführt werden und keine sensiblen Informationen an externe Dienste weitergegeben werden.
 Hierzu zählt auch, dass der **Datensatz selbst nicht in diesem Repository** enthalten ist.
 Zudem darf der Datensatz nicht durch Anwendungen von Drittanbietern, insbesondere durch KI-gestützte Tools, verarbeitet werden, da dies ein Risiko für die Privatsphäre der betroffenen Personen darstellen könnte.
 
@@ -28,11 +28,12 @@ Hierzu führen sie bitte die folgenden Schritte aus:
 
 ## Anforderungen
 
-Die Anforderungen für die Umsetzung der Datenaufarbeitung sind in der Datei `task-description.md` dokumentiert. 
+Die Anforderungen für die Umsetzung der Datenaufarbeitung sind in der Datei `task-description.md` dokumentiert.
 
 - Das ursprüngliche Datenformat ist in der Datei `import-data-format.md` beschrieben.
-- Ein Beispieldatensatz ist in der Datei `import-data-example.txt` enthalten.
-- Das anvisierte Zieldateiformat ist in der Datei `export-data-format.md` beschrieben.
+- Ein Beispieldatensatz für die lokale Anwendung liegt unter `profkat-include/import-data-example.txt`.
+- Das anvisierte Zieldateiformat ist in der Datei `00-export-data-format.md` beschrieben.
+- Die Webseite liegt unter `profkat-include/index.html`.
 
 ## Lokale Ausführung
 
@@ -51,11 +52,11 @@ Hierzu kann Python verwendet werden, das auf den meisten Systemen bereits vorins
 
 Die Fähigkeit, einen lokalen Webserver zu starten, ist im Basispaket von Python 3 bereits integriert und benötigt keine zusätzlichen Pakete.
 
-Um den lokalen Webserver zu starten, navigieren Sie in das Verzeichnis, in dem sich die geklonten Dateien befinden, und führen Sie den folgenden Befehl aus:
+Um den lokalen Webserver zu starten, führen Sie den folgenden Befehl im Hauptverzeichnis des Repositorys aus:
 
 ```bash
 # Für Python 3.x
-python -m http.server 8000
+python -m http.server 8000 --directory profkat-include
 ```
 
 ### Schritt 3 - Zugriff auf die Webseite
@@ -68,6 +69,12 @@ Hiermit greift der Browser direkt auf den eigenen Rechner zu und kommuniziert mi
 
 Ein *direktes Öffnen* der HTML-Dateien im Browser (z.B. durch Doppelklick auf die Datei) *ist nicht ausreichend*, da dies nicht die volle Funktionalität der Webseite gewährleistet.
 In diesem Fall können nicht alle Dateien der Webseite korrekt geladen werden, sodass die Webseite nicht wie vorgesehen funktioniert.
+
+### Datensatz einlesen und auswerten
+
+Über **Datensatz einlesen** können Sie kompatible `.txt`- oder `.dat`-Dateien vom eigenen Rechner auswählen. Unterstützt wird das ProfKat-Rohformat mit `#`-Feldern und Datensatztrennern `##`. Die Anwendung zählt die eingelesenen Personen, listet sie nach Fakultätszugehörigkeit auf und zeigt erkannte Fehler und Warnungen an.
+
+Die ausgewählte Datei wird im Arbeitsspeicher des Browsers verarbeitet und nicht hochgeladen oder dauerhaft gespeichert. Die Daten werden beim Schließen der Seite verworfen. Prüfen Sie vor der Nutzung, ob Ihre Datei dem erwarteten Format entspricht.
 
 
 ### Schritt 4 - Beenden des lokalen Webservers
@@ -88,4 +95,13 @@ Beachten sie dabei, dass die meisten Browser die Dateien zwischenspeichern (Cach
 
 Sie können das **Caching umgehen**, indem Sie die Seite mit der Tastenkombination `Strg + F5` (Windows) oder `Cmd + Shift + R` (Mac) neu laden.
 
+## Online veröffentlichen (GitHub Pages)
 
+Die Webseite kann über GitHub Pages veröffentlicht werden. Der Workflow in `.github/workflows/pages.yml` stellt ausschließlich den Inhalt von `profkat-include/` bereit. Lokale Exporte und Dateien im Hauptverzeichnis werden dadurch nicht Teil der Webseite. Das Repository selbst muss für eine öffentliche Pages-Seite gegebenenfalls ebenfalls öffentlich sein; eine Änderung der Repository-Sichtbarkeit macht den gesamten Git-Inhalt einschließlich der Historie öffentlich.
+
+1. Öffnen Sie in den Repository-Einstellungen **Settings → Pages**.
+2. Wählen Sie unter **Build and deployment** als Quelle **GitHub Actions**.
+3. Übertragen Sie die Änderungen an `profkat-include/` und `.github/workflows/pages.yml` auf den Branch `main`.
+4. Warten Sie, bis der Workflow **Deploy ProfKat website** erfolgreich abgeschlossen ist. Die veröffentlichte URL wird im Workflow-Lauf und unter **Settings → Pages** angezeigt.
+
+Wenn das Repository privat ist, kann die Verfügbarkeit von GitHub Pages vom GitHub-Tarif abhängen. Prüfen Sie vor der Veröffentlichung, dass `profkat-include/` keine vertraulichen Datensätze enthält. Verarbeitete Datensätze und Exporte dürfen nicht in diesen Ordner kopiert oder eingecheckt werden.

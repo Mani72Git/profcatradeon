@@ -1,0 +1,64 @@
+{
+  "(0) PK": "REK641 PK1 UAT55/131 jk2001+ JH19 LK19+ UAT51- OEW",
+  "(011) Geschlecht": "männlich",
+  "(012) Uni-Angehörigkeit": [ "Student", "Lehrkörper (o. Prof)" ],
+  "(1) Name": { "PIT": "5", "Nachname": "Abel", "Vorname": "Friedrich", "Geburtsjahr": "1751", "Sterbejahr": "1829" },
+  "(1*) Namensvarianten": [{ "PIT": "5", "Nachname": "Abel", "Vorname": "Jakob Friedrich", "Geburtsjahr": "1751", "Sterbejahr": "1829" }],
+  "(1a) Kurzcharakterisierung": "Ev. Theologe, Prof. an der Philosophischen Fakultät",
+  "(1b) Studium-in-Tübingen": "1768 imm., Bacc. art., 1770 Mag. art., 1770-1772 stud. theol.",
+  "(1c) Biogramme": "1790 o. Prof. für Logik und Metaphysik, Beredsamkeit und Dichtkunst, 1798-1811 o. Prof. für Prakt. Philosophie und Dichtkunst, 1801/02 und 1808/09 Rektor der Universität. 1811 Prälat und Generalsuperintendent ((oÖhringen)) und Leiter des Seminars ((oSchöntal)). 1823 Generalsuperintendent ((oUrach)) und ((oReutlingen))",
+  "(2+3) Fakultätszugehörigkeit": [{ "Anfangsjahr": "1790", "Endjahr": "1811", "Fakultät": "(Alte) Philosophische Fakultät 1477-1969" }],
+  "(4) Lehrfach": [ "Logik und Metaphysik", "Beredsamkeit und Dichtkunst", "Praktische Philosophie" ],
+  "(5) Konfession": "",
+  "(6+7) Lebensdaten": { "Geburtsdatum": "9.5.1751", "Geburtsort": "Vaihingen/Enz", "Sterbedatum": "7.7.1829", "Sterbeort": "Schorndorf", "(7a) Begräbnisdaten": "" },
+  "(8+9) Eltern": { "Vater": "Konradin Ludwig Abel, Oberamtmann", "Mutter": "Eva Regine Bojons" },
+  "(10) Ehepartner": [
+    { "Eheschließung": "1786", "Vorname": "Luise Wilhelmine Rosine", "Vater": "Christian Gottlieb Schmid, Stadtschreiber ((oSchorndorf))" },
+    { "Eheschließung": "1810", "Vorname": "Friederike Beate", "Vater": "Karl Heinrich Rieger, Stiftsprediger und Konsistorialrat ((oStuttgart))", "Bemerkung": "Witwe des Gotthilf Köstlin, Diakon ((oEsslingen))" }
+  ],
+  "(10a) Kinder": [],
+  "(11) Bildungsgang": [
+    "Schule ((oVaihingen)), 1764-1768 Klosterschulen ((oDenkendorf)) und ((oMaulbronn))",
+    "1768 Imm. ((oTübingen)) M̑UT 36715%), Bacc. art.",
+    "1770 Mag. art.",
+    "1770-1772 Studium der Theol."
+  ],
+  "(12) Berufslaufbahn": [
+    "1772-1790 Prof. für Philos. an der Hohen Karlsschule ((oStuttgart))",
+    "1790 o. Prof. für Logik und Metaphysik, zugleich auch der Beredsamkeit und Dichtkunst ((oTübingen))",
+    "1798 o. Prof. für Prakt. Philos. und Dichtkunst",
+    "1811 Prälat und Generalsuperintendent ((oÖhringen)) und Leiter des Seminars ((oSchöntal))",
+    "1823 Generalsuperintendent ((oUrach)) und ((oReutlingen))"
+  ],
+  "(13) Akademische-Ämter": [
+    "1786-1790 Prorektor an der Hohen Karlsschule ((oStuttgart))",
+    "1796/97, 1801/02 und 1808/09 Rektor der Universität ((oTübingen))",
+    "1792-1802 Rektor der Burse",
+    "1798-1811 Pädagogarch der Lat. Schulen ob der Steig",
+    "1819 Mitglied der Kammer der Abgeordneten"
+  ],
+  "(14) Titel": [ "1812 Zivilverdienstorden" ],
+  "(15) Mitgliedschaft Wissenschaft": [],
+  "(15a) Mitgliedschaft Studium": [],
+  "(17) Archivalische-Quellen": {
+    "UAT": [
+      "UAT 44/106 (1798)", "UAT 51/1a (1808/09-1811)", "UAT 55 bzw. UAT 131 (1812)",
+      "UAT 44/117,1 (1791-1796)", "UAT 44/117,2 (1796-1802)", "UAT 44/117,3 (1802-1806)",
+      "UAT 44/117,4 (1806-1808)", "UAT 44/117,5 (1808-1810)", "UAT 44/117,6 (1810-1811)"
+    ],
+    "Andere": [ "UBT Programmata" ]
+  },
+  "(18) Literatur": [
+    "Seck, S. 297",
+    "NDB 1 (1953) S. 11",
+    "Zeller, Bernhard: Jacob Friedrich Abel 1751-1829, in: Heimatbuch für Schorndorf und Umgebung 1964, S. 87-99",
+    "Faber 25/369",
+    "Tübinger Blätter 38 (1951), S. 38ff"
+  ],
+  "(18a) Online-Quellen": [],
+  "(19) Bildnachweise": [ "Zeller, aaO", "LB Stuttgart" ],
+  "(20) Bemerkungen": [],
+  "(21) Bearbeiter": "An",
+  "(23) BIB": "BIB+",
+  "(24) GND": []
+}
