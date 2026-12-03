@@ -74,7 +74,9 @@ In diesem Fall können nicht alle Dateien der Webseite korrekt geladen werden, s
 
 Über **Datensatz einlesen** können Sie kompatible `.txt`- oder `.dat`-Dateien vom eigenen Rechner auswählen. Unterstützt wird das ProfKat-Rohformat mit `#`-Feldern und Datensatztrennern `##`. Die Anwendung zählt die eingelesenen Personen, listet sie nach Fakultätszugehörigkeit auf und zeigt erkannte Fehler und Warnungen an.
 
-Die ausgewählte Datei wird im Arbeitsspeicher des Browsers verarbeitet und nicht hochgeladen oder dauerhaft gespeichert. Die Daten werden beim Schließen der Seite verworfen. Prüfen Sie vor der Nutzung, ob Ihre Datei dem erwarteten Format entspricht.
+Die Fakultätsliste wird automatisch angezeigt und lässt sich über den Schalter ein- und ausblenden. Alle Personen sind zunächst ausgewählt und können in der Liste einzeln abgewählt oder wieder ausgewählt werden. Durch Anklicken eines Datensatzes öffnen sich dessen Details; es wird immer nur der ausgewählte Datensatz angezeigt. Die editierbaren Rohdaten können unabhängig davon über den Schalter **Rohdaten (editierbar) anzeigen/ausblenden** eingeblendet werden. Die Fakultätsliste enthält Lehrfächer aus `#4`; Lehrstuhl- oder Professur-Angaben erscheinen nur, wenn sie ausdrücklich in der Berufslaufbahn `#12` genannt sind. Das Eingabeformat hat kein eigenes Lehrstuhl-Feld.
+
+Beim Öffnen der Website wird das Demobeispiel automatisch geladen. Über den Button **Demobeispiel ausschalten/einschalten** können Sie es aus der Ansicht entfernen oder wieder laden; andere eigene Importe bleiben dabei erhalten. Die ausgewählten Dateien werden im Arbeitsspeicher des Browsers verarbeitet und nicht hochgeladen oder dauerhaft gespeichert. Die Daten werden beim Schließen der Seite verworfen. Prüfen Sie vor der Nutzung, ob Ihre Datei dem erwarteten Format entspricht.
 
 
 ### Schritt 4 - Beenden des lokalen Webservers
@@ -85,6 +87,8 @@ Alternativ können Sie das Terminal-Fenster schließen, in dem der Server läuft
 
 
 ### Webseiten-Aktualisierung bei live Änderungen
+
+Die Oberfläche verwendet für normale Buttons einen hellgrauen Hintergrund und für **Datensatz einlesen** weiterhin Blau. Abstände und Leerzeilen sind kompakt gehalten, damit mehr Inhalt auf den Bildschirm passt.
 
 Sie können während der Webserver-Ausführung Änderungen an den Dateien vornehmen und die Webseite im Browser aktualisieren, um die Änderungen zu sehen.
 Hierzu ist *kein Neustart des Webservers erforderlich*. 

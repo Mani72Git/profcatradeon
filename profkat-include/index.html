@@ -17,9 +17,9 @@
   <section id="import" class="panel">
     <h2>1 · Import</h2>
     <div id="dropzone">
+      <button id="toggleDemo" type="button" aria-pressed="true" disabled>Demobeispiel wird geladen …</button>
       <button id="browseFiles" type="button" class="primary">Datensatz einlesen</button>
       <input id="fileInput" type="file" multiple accept=".txt,.dat,text/plain" hidden>
-      <button id="loadExample" type="button">Beispiel laden</button>
       <span>oder kompatible Dateien hierher ziehen · ProfKat-Rohformat: .txt/.dat, Datensätze mit ## getrennt</span>
     </div>
     <div class="row">
@@ -40,11 +40,14 @@
     <h2>2 · Auswertung und Überprüfung</h2>
     <div id="stats" class="stats"></div>
     <div class="row">
-      <button id="listByFaculty" type="button" aria-expanded="false">Personen auflisten nach Fakultätszugehörigkeit in Tübingen</button>
+      <button id="listByFaculty" type="button" aria-expanded="true">Fakultätszugehörigkeit in Tübingen ausblenden</button>
       <button id="showErrors" type="button" aria-expanded="false">Fehler im Datensatz</button>
+      <button id="toggleDetails" type="button" aria-expanded="false" aria-controls="detailContent" disabled>Details zur Person an</button>
+      <button id="toggleRaw" type="button" aria-expanded="false" aria-controls="rawDataPanel" disabled>Rohdaten (editierbar) anzeigen</button>
     </div>
-    <section id="facultyReport" class="faculty-report" hidden aria-live="polite">
+    <section id="facultyReport" class="faculty-report" aria-live="polite">
       <h3>Personen nach Fakultätszugehörigkeit</h3>
+      <p id="facultySelectionSummary" class="faculty-selection-summary" aria-live="polite"></p>
       <div id="facultyGroups"></div>
     </section>
     <section id="errorReport" class="error-report" hidden>
@@ -73,31 +76,39 @@
   </section>
 
   <section id="detail" class="panel" hidden>
-    <h2>3 · Bereinigung <span id="detailTitle" class="muted"></span></h2>
-    <div class="person-card">
-      <div id="portrait" class="portrait" role="img" aria-label="Dummyfoto">
-        <span class="portrait-head"></span><span class="portrait-body"></span>
+    <div class="detail-heading">
+      <h2>3 · Bereinigung <span id="detailTitle" class="muted"></span></h2>
+    </div>
+    <div id="detailContent" hidden>
+      <div class="person-card">
+        <div id="portrait" class="portrait" role="img" aria-label="Dummyfoto">
+          <span class="portrait-head"></span><span class="portrait-body"></span>
+        </div>
+        <div>
+          <h3 id="personName">Eintrag</h3>
+          <p id="personMeta" class="muted"></p>
+        </div>
       </div>
-      <div>
-        <h3 id="personName">Eintrag</h3>
-        <p id="personMeta" class="muted"></p>
+      <div id="recordForm" class="record-form" aria-label="Strukturierte Eintragsübersicht"></div>
+      <div class="row">
+        <button id="prev" type="button">← Zurück</button>
+        <button id="next" type="button">Weiter →</button>
+        <button id="markOk" type="button">Als geprüft markieren</button>
+        <button id="markExclude" type="button">Ausschließen</button>
+        <button id="markOpen" type="button">Status zurücksetzen</button>
+        <button id="resetRaw" type="button">Rohtext zurücksetzen</button>
+        <button id="toggleJson" type="button" aria-expanded="false">JSON anzeigen</button>
+      </div>
+      <ul id="warnings" class="warnings"></ul>
+      <div id="detailColumns" class="cols json-hidden">
+        <div id="jsonColumn" hidden><h3>JSON-Vorschau</h3><pre id="json"></pre></div>
       </div>
     </div>
-    <div id="recordForm" class="record-form" aria-label="Strukturierte Eintragsübersicht"></div>
-    <div class="row">
-      <button id="prev" type="button">← Zurück</button>
-      <button id="next" type="button">Weiter →</button>
-      <button id="markOk" type="button">Als geprüft markieren</button>
-      <button id="markExclude" type="button">Ausschließen</button>
-      <button id="markOpen" type="button">Status zurücksetzen</button>
-      <button id="resetRaw" type="button">Rohtext zurücksetzen</button>
-      <button id="toggleJson" type="button" aria-expanded="false">JSON anzeigen</button>
-    </div>
-    <ul id="warnings" class="warnings"></ul>
-    <div id="detailColumns" class="cols json-hidden">
-      <div><h3>Rohdaten (editierbar)</h3><textarea id="raw" spellcheck="false"></textarea></div>
-      <div id="jsonColumn" hidden><h3>JSON-Vorschau</h3><pre id="json"></pre></div>
-    </div>
+  </section>
+
+  <section id="rawDataPanel" class="panel raw-data-panel" hidden>
+    <h3>Rohdaten (editierbar)</h3>
+    <textarea id="raw" spellcheck="false"></textarea>
   </section>
 
   <section id="export" class="panel" hidden>

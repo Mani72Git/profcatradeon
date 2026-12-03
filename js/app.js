@@ -8,19 +8,25 @@ const el = (tag, props = {}, ...kids) => {
   return e;
 };
 
-/** @type {{id:number,file:string,index:number,original:string,raw:string,data:object,warnings:object[],status:string}[]} */
+/** @type {{id:number,file:string,index:number,original:string,raw:string,data:object,warnings:object[],status:string,isDemo:boolean}[]} */
 let records = [];
 let loadedFiles = []; // {name, buffer}
 let selected = -1;
 let nextId = 1;
+let facultyReportExpanded = true;
+let selectedFacultyPeople = new Set();
+let detailsExpanded = false;
+let rawDataExpanded = false;
+let demoLoading = false;
 
 /* ---------- Import ---------- */
 
-function ingest(name, text) {
+function ingest(name, text, isDemo = false) {
   splitRecords(text).forEach((r, i) => {
-    const rec = { id: nextId++, file: name, index: i + 1, original: r.raw, raw: r.raw, status: "offen" };
+    const rec = { id: nextId++, file: name, index: i + 1, original: r.raw, raw: r.raw, status: "offen", isDemo };
     reconvert(rec);
     records.push(rec);
+    selectedFacultyPeople.add(rec.id);
   });
 }
 
@@ -40,7 +46,7 @@ async function addFiles(fileList) {
       const buffer = await f.arrayBuffer();
       const text = new TextDecoder(enc).decode(buffer);
       if (!splitRecords(text).length) throw new Error("Keine Datensätze gefunden. Erwartet werden ##-getrennte ProfKat-Datensätze.");
-      loadedFiles.push({ name: f.name, buffer });
+      loadedFiles.push({ name: f.name, buffer, isDemo: false });
       ingest(f.name, text);
       added++;
     } catch (error) {
@@ -58,10 +64,62 @@ function reloadWithEncoding() {
   if (!loadedFiles.length) return;
   if (records.some((r) => r.raw !== r.original || r.status !== "offen") &&
       !confirm("Neu einlesen verwirft Änderungen und Statusmarkierungen. Fortfahren?")) return;
-  records = []; selected = -1;
+  records = []; selectedFacultyPeople.clear(); selected = -1;
   const enc = $("encoding").value;
-  for (const f of loadedFiles) ingest(f.name, new TextDecoder(enc).decode(f.buffer));
+  for (const f of loadedFiles) ingest(f.name, new TextDecoder(enc).decode(f.buffer), f.isDemo);
   refresh();
+}
+
+function updateDemoButton() {
+  const enabled = loadedFiles.some((file) => file.isDemo);
+  $("toggleDemo").disabled = demoLoading;
+  $("toggleDemo").setAttribute("aria-pressed", String(enabled));
+  $("toggleDemo").textContent = demoLoading
+    ? "Demobeispiel wird geladen …"
+    : enabled ? "Demobeispiel ausschalten" : "Demobeispiel einschalten";
+}
+
+async function setDemoEnabled(enabled) {
+  if (demoLoading) return;
+  demoLoading = true;
+  updateDemoButton();
+  try {
+    if (enabled) {
+      if (!loadedFiles.some((file) => file.isDemo)) {
+        const res = await fetch("import-data-example.txt");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const buffer = await res.arrayBuffer();
+        const text = new TextDecoder("utf-8").decode(buffer);
+        const parsed = splitRecords(text);
+        if (!parsed.length) throw new Error("Die Demodatei enthält keine Datensätze.");
+        const firstNewRecordId = nextId;
+        loadedFiles.push({ name: "import-data-example.txt", buffer, isDemo: true });
+        ingest("import-data-example.txt", text, true);
+        selected = firstNewRecordId;
+      } else {
+        selected = records.find((record) => record.isDemo)?.id ?? selected;
+      }
+      detailsExpanded = true;
+      $("importMessage").textContent = "Demobeispiel ist eingeschaltet.";
+    } else {
+      const selectedWasDemo = records.some((record) => record.id === selected && record.isDemo);
+      records = records.filter((record) => !record.isDemo);
+      loadedFiles = loadedFiles.filter((file) => !file.isDemo);
+      for (const id of selectedFacultyPeople)
+        if (!records.some((record) => record.id === id)) selectedFacultyPeople.delete(id);
+      if (selectedWasDemo) {
+        selected = records[0]?.id ?? -1;
+        detailsExpanded = selected >= 0;
+        rawDataExpanded = false;
+      }
+      $("importMessage").textContent = "Demobeispiel ist ausgeschaltet.";
+    }
+    refresh();
+    if (enabled && selected >= 0) $("detail").scrollIntoView({ behavior: "smooth", block: "start" });
+  } finally {
+    demoLoading = false;
+    updateDemoButton();
+  }
 }
 
 /* ---------- Anzeige ---------- */
@@ -89,13 +147,27 @@ function visibleRecords() {
 
 function refresh() {
   const has = records.length > 0;
+  updateDemoButton();
   for (const id of ["overview", "export"]) $(id).hidden = !has;
   $("detail").hidden = !has || selected < 0;
+  $("detailContent").hidden = !detailsExpanded || selected < 0;
+  $("toggleDetails").disabled = selected < 0;
+  $("toggleDetails").setAttribute("aria-expanded", String(detailsExpanded && selected >= 0));
+  $("toggleDetails").textContent = detailsExpanded ? "Details zur Person aus" : "Details zur Person an";
+  $("rawDataPanel").hidden = !rawDataExpanded || selected < 0;
+  $("toggleRaw").disabled = selected < 0;
+  $("toggleRaw").setAttribute("aria-expanded", String(rawDataExpanded && selected >= 0));
+  $("toggleRaw").textContent = rawDataExpanded
+    ? "Rohdaten (editierbar) ausblenden"
+    : "Rohdaten (editierbar) anzeigen";
   $("fileInfo").textContent = loadedFiles.length ? `${loadedFiles.length} Datei(en), ${records.length} Datensätze` : "";
+  $("facultyReport").hidden = !has || !facultyReportExpanded;
+  $("listByFaculty").setAttribute("aria-expanded", String(facultyReportExpanded));
+  $("listByFaculty").textContent = facultyReportExpanded
+    ? "Fakultätszugehörigkeit in Tübingen ausblenden"
+    : "Fakultätszugehörigkeit in Tübingen anzeigen";
   if (!has) {
-    $("facultyReport").hidden = true;
     $("errorReport").hidden = true;
-    $("listByFaculty").setAttribute("aria-expanded", "false");
     $("showErrors").setAttribute("aria-expanded", "false");
   }
   renderStats();
@@ -156,6 +228,10 @@ function renderFacultyReport() {
   const groups = new Map();
   for (const r of records) {
     const affiliations = r.data["(2+3) Fakultätszugehörigkeit"] || [];
+    const subjects = r.data["(4) Lehrfach"] || [];
+    const chairMentions = (r.data["(12) Berufslaufbahn"] || [])
+      .filter((entry) =>
+        /Tübingen/i.test(entry) && (/\b(?:lehrstuhl|professur|professor)\b|\bprof\./i.test(entry)));
     const byFaculty = new Map();
     for (const affiliation of affiliations) {
       const faculty = String(affiliation.Fakultät || "").trim();
@@ -168,21 +244,44 @@ function renderFacultyReport() {
     if (!byFaculty.size) byFaculty.set("Keine Fakultätsangabe", []);
     for (const [faculty, periods] of byFaculty) {
       const group = groups.get(faculty) || { faculty, people: [] };
-      group.people.push({ record: r, periods });
+      group.people.push({ record: r, periods, subjects, chairMentions });
       groups.set(faculty, group);
     }
   }
 
   const container = $("facultyGroups");
   container.replaceChildren();
+  const selectedCount = records.filter((r) => selectedFacultyPeople.has(r.id)).length;
+  $("facultySelectionSummary").textContent = selectedCount === records.length
+    ? `Alle ${records.length} Personen ausgewählt.`
+    : `${selectedCount} von ${records.length} Personen ausgewählt.`;
   for (const group of [...groups.values()].sort((a, b) => a.faculty.localeCompare(b.faculty, "de"))) {
     const list = el("ul", { className: "faculty-people" });
     for (const person of group.people) {
       const r = person.record;
       const details = [person.periods.join(", "), yearsOf(r), r.file].filter(Boolean).join(" · ");
-      list.append(el("li", {},
-        el("strong", { textContent: nameOf(r) || "(ohne Namen)" }),
-        details ? ` — ${details}` : ""));
+      const checkbox = el("input", {
+        type: "checkbox",
+        checked: selectedFacultyPeople.has(r.id),
+        "aria-label": `${nameOf(r) || "Person ohne Namen"} auswählen`,
+      });
+      checkbox.addEventListener("change", () => {
+        if (checkbox.checked) selectedFacultyPeople.add(r.id);
+        else selectedFacultyPeople.delete(r.id);
+        renderFacultyReport();
+      });
+      const item = el("li", {},
+        el("label", { className: "faculty-person-select" },
+          checkbox,
+          el("strong", { textContent: nameOf(r) || "(ohne Namen)" })));
+      if (details) item.append(el("div", { className: "faculty-person-meta", textContent: details }));
+      if (person.subjects.length)
+        item.append(el("div", { className: "faculty-person-meta" },
+          el("strong", { textContent: "Lehrfach: " }), person.subjects.join("; ")));
+      if (person.chairMentions.length)
+        item.append(el("div", { className: "faculty-person-meta" },
+          el("strong", { textContent: "Tübinger Lehrstuhl/Professur: " }), person.chairMentions.join("; ")));
+      list.append(item);
     }
     container.append(el("section", { className: "faculty-group" },
       el("h4", { textContent: `${group.faculty} (${group.people.length})` }),
@@ -203,7 +302,12 @@ function renderTable() {
       el("td", { textContent: e ? String(e) : "", className: "err" }),
       el("td", { textContent: w ? String(w) : "", className: "warn" }),
       el("td", { textContent: r.status, className: "st-" + r.status }));
-    tr.addEventListener("click", () => { selected = r.id; refresh(); $("detail").scrollIntoView({ behavior: "smooth" }); });
+    tr.addEventListener("click", () => {
+      selected = r.id;
+      detailsExpanded = true;
+      refresh();
+      $("detail").scrollIntoView({ behavior: "smooth" });
+    });
     tb.append(tr);
   }
 }
@@ -311,29 +415,32 @@ dz.addEventListener("dragover", (e) => { e.preventDefault(); dz.classList.add("o
 dz.addEventListener("dragleave", () => dz.classList.remove("over"));
 dz.addEventListener("drop", (e) => { e.preventDefault(); dz.classList.remove("over"); addFiles(e.dataTransfer.files); });
 $("encoding").addEventListener("change", reloadWithEncoding);
-$("loadExample").addEventListener("click", async () => {
-  try {
-    const res = await fetch("import-data-example.txt");
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const buffer = await res.arrayBuffer();
-    loadedFiles.push({ name: "import-data-example.txt", buffer });
-    ingest("import-data-example.txt", new TextDecoder("utf-8").decode(buffer));
-    refresh();
-    $("importMessage").textContent = "Beispieldatensatz lokal eingelesen.";
-  } catch (error) {
-    $("fileInfo").textContent = `Beispiel konnte nicht geladen werden: ${error instanceof Error ? error.message : String(error)}`;
-  }
+$("toggleDemo").addEventListener("click", () => {
+  const enabled = loadedFiles.some((file) => file.isDemo);
+  setDemoEnabled(!enabled).catch((error) => {
+    $("importMessage").textContent = `Demobeispiel konnte nicht geladen werden: ${error instanceof Error ? error.message : String(error)}`;
+  });
 });
 $("clearAll").addEventListener("click", () => {
   if (records.length && !confirm("Alle geladenen Daten verwerfen?")) return;
-  records = []; loadedFiles = []; selected = -1; $("raw").value = ""; refresh();
+  records = []; loadedFiles = []; selectedFacultyPeople.clear(); selected = -1;
+  detailsExpanded = false; rawDataExpanded = false; $("raw").value = ""; refresh();
   $("importMessage").textContent = "";
 });
 $("listByFaculty").addEventListener("click", () => {
-  const report = $("facultyReport");
-  report.hidden = !report.hidden;
-  $("listByFaculty").setAttribute("aria-expanded", String(!report.hidden));
-  if (!report.hidden) report.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  facultyReportExpanded = !facultyReportExpanded;
+  refresh();
+  if (facultyReportExpanded) $("facultyReport").scrollIntoView({ behavior: "smooth", block: "nearest" });
+});
+$("toggleDetails").addEventListener("click", () => {
+  if (selected < 0) return;
+  detailsExpanded = !detailsExpanded;
+  refresh();
+});
+$("toggleRaw").addEventListener("click", () => {
+  if (selected < 0) return;
+  rawDataExpanded = !rawDataExpanded;
+  refresh();
 });
 $("showErrors").addEventListener("click", () => {
   const report = $("errorReport");
@@ -364,3 +471,7 @@ $("resetRaw").addEventListener("click", () => {
   if (r) { r.raw = r.original; reconvert(r); $("raw").value = r.raw; refresh(); }
 });
 $("doExport").addEventListener("click", doExport);
+
+setDemoEnabled(true).catch((error) => {
+  $("importMessage").textContent = `Demobeispiel konnte nicht automatisch geladen werden: ${error instanceof Error ? error.message : String(error)}`;
+});
